@@ -7,8 +7,8 @@ for f in glob.glob('/input/*.in'):
  d=json.load(open(f));m=W(d['message']);s={w.lower() for w in m if len(w)>2};R=[];L=[]
  for h in d['history']:
   if h[0]=='u':
-   t=W(h[6:])
-   if any(w.lower() in s for w in t):D(t,R)
+   v=W(h[6:])
+   if any(w.lower() in s for w in v):D(v,R)
   else:L=[w.lower() for w in W(h[11:])]
  r=d['name']+' '+M[M.index(d['mood'])+1]+(' '+' '.join(R) if R else '')
  if [w.lower() for w in W(r)]==L:r+=' again'
